@@ -129,3 +129,18 @@ table thead {
 #page-header #site-title {
   font-size: 3em;
 }
+
+/* Scale Butterfly post icons and spacing with each heading. */
+#post #article-container.post-content :is(h1, h2, h3, h4, h5, h6) {
+  padding-left: 1.2em;
+}
+
+#post #article-container.post-content :is(h1, h2, h3, h4, h5, h6)::before {
+  font-size: 0.9em;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#post #article-container.post-content :is(h1, h2, h3, h4, h5, h6):hover {
+  padding-left: 1.4em;
+}

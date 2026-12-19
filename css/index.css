@@ -2022,7 +2022,8 @@ img[data-lazy-src].error {
   filter: none;
 }
 .img-alt {
-  margin: -10px 0 10px;
+  margin: 0 0 10px;
+  padding-top: 3px;
   color: #858585;
 }
 .img-alt:hover {
@@ -5357,6 +5358,9 @@ figure.highlight pre .javascript .function {
   transition: filter 375ms ease-in 0.2s;
   border-radius: 6px;
 }
+.container img.has-caption {
+  margin-bottom: 0;
+}
 .container p {
   margin: 0 0 16px;
 }
@@ -7202,7 +7206,8 @@ blockquote.pullquote.right {
   margin-bottom: 0 !important;
 }
 .note .img-alt {
-  margin: 5px 0 10px;
+  margin: 0 0 10px;
+  padding-top: 5px;
 }
 .note:not(.no-icon) {
   padding-left: 3em;

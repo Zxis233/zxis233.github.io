@@ -1,4 +1,9 @@
+https://blog.esing.dev/2026/12/19/antigravity-qrcode/
+https://blog.esing.dev/2026/11/21/verible-formatter-options/
 https://blog.esing.dev/2026/10/15/vcsserver/
+https://blog.esing.dev/2026/08/13/starport-p12/
+https://blog.esing.dev/2025/12/28/corecat-drawer/
+https://blog.esing.dev/2024/09/05/dcmos-p3/
 https://blog.esing.dev/2026/10/10/bili-mastercard/
 https://blog.esing.dev/2025/01/15/wsnl/
 https://blog.esing.dev/2026/10/07/starport-p14/
@@ -7,7 +12,6 @@ https://blog.esing.dev/2026/10/01/wsl-vscode-githubauth-popup/
 https://blog.esing.dev/2026/09/23/wechat-lsposed-astrbot/
 https://blog.esing.dev/2026/09/20/dom-router-problem/
 https://blog.esing.dev/2026/08/16/starport-p13/
-https://blog.esing.dev/2026/08/13/starport-p12/
 https://blog.esing.dev/2026/04/08/cloudflare-workers-meting/
 https://blog.esing.dev/2026/06/17/starport-intro/
 https://blog.esing.dev/2026/07/01/starport-p5/
@@ -57,7 +61,6 @@ https://blog.esing.dev/2026/03/19/riscvcod-p16/
 https://blog.esing.dev/2026/03/18/riscvcod-p15/
 https://blog.esing.dev/2025/12/13/vcd-viewer-surfer/
 https://blog.esing.dev/2026/03/17/cloudflare-workers-voiceroom/
-https://blog.esing.dev/2025/12/28/corecat-drawer/
 https://blog.esing.dev/2026/03/12/mi-8g2-temproot/
 https://blog.esing.dev/2026/03/10/butterfly-highlightjs-custom-lang/
 https://blog.esing.dev/2026/01/11/riscvcod-p13/
@@ -111,7 +114,6 @@ https://blog.esing.dev/2025/09/16/vd-p1/
 https://blog.esing.dev/2025/01/10/headphone-power-calculator/
 https://blog.esing.dev/2025/10/29/vd-p5/
 https://blog.esing.dev/2024/06/12/coae-p6/
-https://blog.esing.dev/2024/09/05/dcmos-p3/
 https://blog.esing.dev/2025/09/29/rainy-changan/
 https://blog.esing.dev/2025/10/31/onelastkiss-image/
 https://blog.esing.dev/2025/10/23/latex-ligature/
@@ -235,8 +237,8 @@ https://blog.esing.dev/2023/04/26/toggle-beautify/
 https://blog.esing.dev/2024/01/31/FS-dithering/
 https://blog.esing.dev/2024/02/14/luat32c3sim-serial-print/
 https://blog.esing.dev/2024/02/18/ps-ae-startpic/
-https://blog.esing.dev/2024/08/23/sino-final/
 https://blog.esing.dev/2023/06/10/silvaco-pn/
+https://blog.esing.dev/2024/08/23/sino-final/
 https://blog.esing.dev/2023/05/11/ubuntu-apt-problem/
 https://blog.esing.dev/2024/01/23/baidunetdisk-link-analysis/
 https://blog.esing.dev/2024/07/19/sino/

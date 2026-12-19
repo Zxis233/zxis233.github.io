@@ -246,6 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $article.querySelectorAll('img').forEach(item => {
       const altValue = item.title || item.alt
       if (!altValue) return
+      item.classList.add('has-caption')
       const ele = document.createElement('div')
       ele.className = 'img-alt text-center'
       ele.textContent = altValue

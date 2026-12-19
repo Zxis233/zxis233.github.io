@@ -1,0 +1,867 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Verible全格式化参数对照 | Esing的小站</title><meta name="author" content="Esing"><meta name="copyright" content="Esing"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="前言 Verible 用来格式化SystemVerilog非常棒，但是参数很复杂，官方的样例又不详细。因此列了一个对照表，方便查询。 公共取值    AlignmentPolicy 行内间距     align 按列补齐。若整组超出目标行宽，可能放弃对齐。   flush-left 按常规间距排版，去掉为对齐而补的空格。   preserve 保留原有词间空格。示例中该取值展示输入的间距。   i">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Verible全格式化参数对照">
+<meta property="og:url" content="https://blog.esing.dev/2026/11/21/verible-formatter-options/">
+<meta property="og:site_name" content="Esing的小站">
+<meta property="og:description" content="前言 Verible 用来格式化SystemVerilog非常棒，但是参数很复杂，官方的样例又不详细。因此列了一个对照表，方便查询。 公共取值    AlignmentPolicy 行内间距     align 按列补齐。若整组超出目标行宽，可能放弃对齐。   flush-left 按常规间距排版，去掉为对齐而补的空格。   preserve 保留原有词间空格。示例中该取值展示输入的间距。   i">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://webpn.esing.dev/img/122019708_p0_20240919_2352.png">
+<meta property="article:published_time" content="2026-11-21T03:39:54.000Z">
+<meta property="article:modified_time" content="2026-12-19T04:53:34.838Z">
+<meta property="article:author" content="Esing">
+<meta property="article:tag" content="SystemVerilog">
+<meta property="article:tag" content="VSCode">
+<meta property="article:tag" content="Verible">
+<meta property="article:tag" content="Verilog">
+<meta property="article:tag" content="数字逻辑电路">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://webpn.esing.dev/img/122019708_p0_20240919_2352.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Verible全格式化参数对照",
+  "url": "https://blog.esing.dev/2026/11/21/verible-formatter-options/",
+  "image": "https://webpn.esing.dev/img/122019708_p0_20240919_2352.png",
+  "datePublished": "2026-11-21T03:39:54.000Z",
+  "dateModified": "2026-12-19T04:53:34.838Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Esing",
+      "url": "https://blog.esing.dev"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/favicon.ico"><link rel="canonical" href="https://blog.esing.dev/2026/11/21/verible-formatter-options/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//static.cloudflareinsights.com"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 8
+              const end = 24
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script defer="defer" data-pjax="data-pjax" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;1aabda1500704262b993096aaa3b5c27&quot;}"></script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@5.0.0/lib/Normal/MiSansVF.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":380,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: true,
+    post: false
+  },
+  runtime: '天',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"作者: Esing","link":"链接: ","source":"来源: Esing的小站","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: true,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Verible全格式化参数对照',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/maple_new.css"><link rel="stylesheet" href="/css/target-cursor.css"><link rel="stylesheet" href="/css/legacy-appearance.css"><link rel="stylesheet" href="/css/heimu.css"><link rel="stylesheet" href="/vendor/aplayer/APlayer.min.css"><link rel="stylesheet" href="/css/aplayer-theme.css"><link rel="stylesheet" href="/css/rightmenu.css"><link rel="stylesheet" href="/css/cloudflare-info.css"><script src="/vendor/aplayer/APlayer.min.js"></script><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Esing的小站" type="application/atom+xml">
+</head><body><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/css/load.css"/><script src="https://cdn.jsdelivr.net/npm/pace-js@1.2.4/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.avif" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">255</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">229</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/%E5%BF%86%E8%AF%AD%E6%B8%B8%E5%BF%83/"><i class="fa-fw fas fa-gamepad"></i><span> 忆语游心</span></a></li><li><a class="site-page child" href="/categories/%E6%98%9F%E6%B8%AF%E6%B8%B8%E8%AE%B0/"><i class="fa-fw fa-solid fa-star-half-stroke"></i><span> 星港游记</span></a></li><li><a class="site-page child" href="/categories/%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-graduation-cap"></i><span> 学习</span></a></li><li><a class="site-page child" href="/categories/%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-pen-nib"></i><span> 随笔</span></a></li><li><a class="site-page child" href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/"><i class="fa-fw fas fa-code"></i><span> 技术分享</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(https://webpn.esing.dev/img/122019708_p0_20240919_2352.png);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Esing的小站</span></a><a class="nav-page-title" href="/"><span class="site-name">Verible全格式化参数对照</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/%E5%BF%86%E8%AF%AD%E6%B8%B8%E5%BF%83/"><i class="fa-fw fas fa-gamepad"></i><span> 忆语游心</span></a></li><li><a class="site-page child" href="/categories/%E6%98%9F%E6%B8%AF%E6%B8%B8%E8%AE%B0/"><i class="fa-fw fa-solid fa-star-half-stroke"></i><span> 星港游记</span></a></li><li><a class="site-page child" href="/categories/%E5%AD%A6%E4%B9%A0/"><i class="fa-fw fas fa-graduation-cap"></i><span> 学习</span></a></li><li><a class="site-page child" href="/categories/%E9%9A%8F%E7%AC%94/"><i class="fa-fw fas fa-pen-nib"></i><span> 随笔</span></a></li><li><a class="site-page child" href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/"><i class="fa-fw fas fa-code"></i><span> 技术分享</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Verible全格式化参数对照</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-21T03:39:54.000Z" title="发表于 2026-11-21 11:39:54">2026-11-21</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-19T04:53:34.838Z" title="更新于 2026-12-19 12:53:34">2026-12-19</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/">技术分享</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">1.5k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>7分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:1000,&quot;messagePrev&quot;:&quot;本文最后更新于&quot;,&quot;messageNext&quot;:&quot;天前，部分内容可能已过时。&quot;,&quot;postUpdate&quot;:&quot;2026-12-19 12:53:34&quot;}" hidden></div><h2 id="前言">前言</h2>
+<p><a target="_blank" rel="noopener" href="https://github.com/chipsalliance/verible">Verible</a> 用来格式化SystemVerilog非常棒，但是参数很复杂，官方的样例又不详细。因此列了一个对照表，方便查询。</p>
+<h2 id="公共取值">公共取值</h2>
+<table>
+<thead>
+<tr>
+<th><code>AlignmentPolicy</code></th>
+<th>行内间距</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>align</code></td>
+<td>按列补齐。若整组超出目标行宽，可能放弃对齐。</td>
+</tr>
+<tr>
+<td><code>flush-left</code></td>
+<td>按常规间距排版，去掉为对齐而补的空格。</td>
+</tr>
+<tr>
+<td><code>preserve</code></td>
+<td>保留原有词间空格。示例中该取值展示输入的间距。</td>
+</tr>
+<tr>
+<td><code>infer</code></td>
+<td>根据原有空格和对齐所需的间距，自动选择前三种策略之一。</td>
+</tr>
+</tbody>
+</table>
+<p><code>IndentationStyle</code> 有两个值。<code>indent</code> 使用 <code>indentation_spaces</code>（默认 2 格），<code>wrap</code> 使用 <code>wrap_spaces</code>（默认 4 格）。</p>
+<h2 id="样式选项">样式选项</h2>
+<p><a href="#alignment-group-boundary">A</a> · <a href="#case-items-alignment">C</a> · <a href="#distribution-items-alignment">D</a> · <a href="#enum-assignment-statement-alignment">E</a> · <a href="#formal-parameters-alignment">F</a> · <a href="#indentation-spaces">I</a> · <a href="#line-break-penalty">L</a> · <a href="#module-net-variable-alignment">M</a> · <a href="#named-parameter-alignment">N</a> · <a href="#over-column-limit-penalty">O</a> · <a href="#parameter-declaration-alignment">P</a> · <a href="#struct-union-members-alignment">S</a> · <a href="#try-wrap-long-lines">T</a> · <a href="#wrap-end-else-clauses">W</a></p>
+<h3 id="alignment-group-boundary"><code>--alignment_group_boundary</code></h3>
+<p><code>AlignmentGroupBoundary</code> · 默认 <code>none</code>　用空行或分隔注释（如 <code>// ----</code>）划分对齐组。示例固定 <code>--assignment_statement_alignment=align</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><span class="line">none:</span><br><span class="line">assign req        = go;</span><br><span class="line">assign data_valid = en;</span><br><span class="line"></span><br><span class="line">assign i          = x;</span><br><span class="line">assign index      = y;</span><br><span class="line">// ----</span><br><span class="line">assign a          = p;</span><br><span class="line">assign ok         = q;</span><br><span class="line"></span><br><span class="line">blank-lines:</span><br><span class="line">assign req        = go;</span><br><span class="line">assign data_valid = en;</span><br><span class="line"></span><br><span class="line">assign i     = x;</span><br><span class="line">assign index = y;</span><br><span class="line">// ----</span><br><span class="line">assign a     = p;</span><br><span class="line">assign ok    = q;</span><br><span class="line"></span><br><span class="line">separator-comments:</span><br><span class="line">assign req        = go;</span><br><span class="line">assign data_valid = en;</span><br><span class="line"></span><br><span class="line">assign i          = x;</span><br><span class="line">assign index      = y;</span><br><span class="line">// ----</span><br><span class="line">assign a  = p;</span><br><span class="line">assign ok = q;</span><br><span class="line"></span><br><span class="line">blank-lines-and-separator-comments:</span><br><span class="line">assign req        = go;</span><br><span class="line">assign data_valid = en;</span><br><span class="line"></span><br><span class="line">assign i     = x;</span><br><span class="line">assign index = y;</span><br><span class="line">// ----</span><br><span class="line">assign a  = p;</span><br><span class="line">assign ok = q;</span><br></pre></td></tr></table></figure>
+<h3 id="assignment-statement-alignment"><code>--assignment_statement_alignment</code></h3>
+<p><code>AlignmentPolicy</code> · 默认 <code>infer</code>　对齐连续赋值、阻塞赋值和非阻塞赋值的运算符。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">align:</span><br><span class="line">assign rd       = pop;</span><br><span class="line">assign wr_valid = push;</span><br><span class="line"></span><br><span class="line">flush-left:</span><br><span class="line">assign rd = pop;</span><br><span class="line">assign wr_valid = push;</span><br><span class="line"></span><br><span class="line">preserve:</span><br><span class="line">assign rd=pop;</span><br><span class="line">assign   wr_valid=push;</span><br><span class="line"></span><br><span class="line">infer:</span><br><span class="line">assign rd = pop;</span><br><span class="line">assign wr_valid = push;</span><br></pre></td></tr></table></figure>
+<h3 id="case-items-alignment"><code>--case_items_alignment</code></h3>
+<p><code>AlignmentPolicy</code> · 默认 <code>infer</code>　对齐 <code>case</code> 各分支中冒号后的语句。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">align:</span><br><span class="line">0:       y = a;</span><br><span class="line">1:       y = b;</span><br><span class="line">default: y = c;</span><br><span class="line"></span><br><span class="line">flush-left:</span><br><span class="line">0: y = a;</span><br><span class="line">1: y = b;</span><br><span class="line">default: y = c;</span><br><span class="line"></span><br><span class="line">preserve:</span><br><span class="line">0:  y=a;</span><br><span class="line">1: y=b;</span><br><span class="line">default:y=c;</span><br><span class="line"></span><br><span class="line">infer:</span><br><span class="line">0: y = a;</span><br><span class="line">1: y = b;</span><br><span class="line">default: y = c;</span><br></pre></td></tr></table></figure>
+<h3 id="class-member-variable-alignment"><code>--class_member_variable_alignment</code></h3>
+<p><code>AlignmentPolicy</code> · 默认 <code>infer</code>　对齐类成员变量的声明。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">align:</span><br><span class="line">rand bit        last;</span><br><span class="line">rand bit [15:0] data;</span><br><span class="line"></span><br><span class="line">flush-left:</span><br><span class="line">rand bit last;</span><br><span class="line">rand bit [15:0] data;</span><br><span class="line"></span><br><span class="line">preserve:</span><br><span class="line">rand bit     last;</span><br><span class="line">rand bit [15:0] data;</span><br><span class="line"></span><br><span class="line">infer:</span><br><span class="line">rand bit        last;</span><br><span class="line">rand bit [15:0] data;</span><br></pre></td></tr></table></figure>
+<h3 id="class-parameter-space"><code>--class_parameter_space</code></h3>
+<p><code>bool</code> · 默认 <code>false</code>　在未带包限定符的参数化类 <code>typedef</code> 中，控制 <code>#</code> 前的空格。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">true:</span><br><span class="line">typedef fifo #(8) fifo_t;</span><br><span class="line"></span><br><span class="line">false:</span><br><span class="line">typedef fifo#(8) fifo_t;</span><br></pre></td></tr></table></figure>
+<h3 id="column-limit"><code>--column_limit</code></h3>
+<p><code>int</code> · 默认 <code>100</code>　目标行宽，包含缩进。示例开启 <code>--try_wrap_long_lines</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">100:</span><br><span class="line">  assign sum = a + b + carry_in;</span><br><span class="line"></span><br><span class="line">21:</span><br><span class="line">  assign sum = a +</span><br><span class="line">      b + carry_in;</span><br></pre></td></tr></table></figure>
+<h3 id="compact-indexing-and-selections"><code>--compact_indexing_and_selections</code></h3>
+<p><code>bool</code> · 默认 <code>true</code>　收紧索引和位选择中的运算符间距。<code>false</code> 允许保留原有空格。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">true:</span><br><span class="line">assign y = a[i+1] + b[k+:4];</span><br><span class="line"></span><br><span class="line">false:</span><br><span class="line">assign y = a[i + 1] + b[k +: 4];</span><br></pre></td></tr></table></figure>
+<h3 id="distribution-items-alignment"><code>--distribution_items_alignment</code></h3>
+<p><code>AlignmentPolicy</code> · 默认 <code>infer</code>　对齐 <code>dist</code> 约束中的权重运算符 <code>:=</code> 和 <code>:/</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">align:</span><br><span class="line">0        := 1,</span><br><span class="line">[1 : 15] :/ 9</span><br><span class="line"></span><br><span class="line">flush-left:</span><br><span class="line">0 := 1,</span><br><span class="line">[1 : 15] :/ 9</span><br><span class="line"></span><br><span class="line">preserve:</span><br><span class="line">0  :=1,</span><br><span class="line">[1:15]:/9</span><br><span class="line"></span><br><span class="line">infer:</span><br><span class="line">0 := 1,</span><br><span class="line">[1 : 15] :/ 9</span><br></pre></td></tr></table></figure>
+<h3 id="enum-assignment-statement-alignment"><code>--enum_assignment_statement_alignment</code></h3>
+<p><code>AlignmentPolicy</code> · 默认 <code>infer</code>　对齐枚举常量的等号。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">align:</span><br><span class="line">IDLE      = 0,</span><br><span class="line">WAIT_DATA = 1,</span><br><span class="line">DONE      = 2</span><br><span class="line"></span><br><span class="line">flush-left:</span><br><span class="line">IDLE = 0,</span><br><span class="line">WAIT_DATA = 1,</span><br><span class="line">DONE = 2</span><br><span class="line"></span><br><span class="line">preserve:</span><br><span class="line">IDLE=0,</span><br><span class="line">WAIT_DATA    =1,</span><br><span class="line">DONE=2</span><br><span class="line"></span><br><span class="line">infer:</span><br><span class="line">IDLE=0,</span><br><span class="line">WAIT_DATA    =1,</span><br><span class="line">DONE=2</span><br></pre></td></tr></table></figure>
+<h3 id="expand-coverpoints"><code>--expand_coverpoints</code></h3>
+<p><code>bool</code> · 默认 <code>false</code>　强制展开可写在单行的 <code>coverpoint</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">true:</span><br><span class="line">cp: coverpoint d &#123;</span><br><span class="line">  bins lo = &#123;0&#125;;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">false:</span><br><span class="line">cp: coverpoint d &#123;bins lo = &#123;0&#125;;&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="formal-parameters-alignment"><code>--formal_parameters_alignment</code></h3>
+<p><code>AlignmentPolicy</code> · 默认 <code>infer</code>　对齐模块、接口或类头部 <code>#(...)</code> 中的形参声明。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">align:</span><br><span class="line">parameter int W     = 8,</span><br><span class="line">parameter int DEPTH = 16</span><br><span class="line"></span><br><span class="line">flush-left:</span><br><span class="line">parameter int W = 8,</span><br><span class="line">parameter int DEPTH = 16</span><br><span class="line"></span><br><span class="line">preserve:</span><br><span class="line">parameter int W=8,</span><br><span class="line">parameter int     DEPTH=16</span><br><span class="line"></span><br><span class="line">infer:</span><br><span class="line">parameter int W     = 8,</span><br><span class="line">parameter int DEPTH = 16</span><br></pre></td></tr></table></figure>
+<h3 id="formal-parameters-indentation"><code>--formal_parameters_indentation</code></h3>
+<p><code>IndentationStyle</code> · 默认 <code>wrap</code>　模块、接口或类头部的形参缩进。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">indent:</span><br><span class="line">module fifo #(</span><br><span class="line">  parameter W = 8,</span><br><span class="line">  parameter N = 4</span><br><span class="line">) ();</span><br><span class="line"></span><br><span class="line">wrap:</span><br><span class="line">module fifo #(</span><br><span class="line">    parameter W = 8,</span><br><span class="line">    parameter N = 4</span><br><span class="line">) ();</span><br></pre></td></tr></table></figure>
+<h3 id="indentation-spaces"><code>--indentation_spaces</code></h3>
+<p><code>int</code> · 默认 <code>2</code>　每层代码块增加的空格数。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">2:</span><br><span class="line">module m;</span><br><span class="line">  initial begin</span><br><span class="line">    if (en) count = 0;</span><br><span class="line">  end</span><br><span class="line">endmodule</span><br><span class="line"></span><br><span class="line">4:</span><br><span class="line">module m;</span><br><span class="line">    initial begin</span><br><span class="line">        if (en) count = 0;</span><br><span class="line">    end</span><br><span class="line">endmodule</span><br></pre></td></tr></table></figure>
+<h3 id="line-break-penalty"><code>--line_break_penalty</code></h3>
+<p><code>int</code> · 默认 <code>2</code>　布局优化时每增加一次换行的代价。示例设 <code>--column_limit=24</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">2:</span><br><span class="line">    $display(&quot;id=%d&quot;,</span><br><span class="line">             id);</span><br><span class="line"></span><br><span class="line">500:</span><br><span class="line">    $display(&quot;id=%d&quot;, id);</span><br></pre></td></tr></table></figure>
+<h3 id="line-terminator"><code>--line_terminator</code></h3>
+<p><code>LineTerminatorOptionStyle</code> · 默认 <code>auto</code>　输出换行符。<code>auto</code> 最多检查前 100 个换行。CRLF 过半时选 CRLF，否则选 LF。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">auto:</span><br><span class="line">输入 LF 时输出 \n</span><br><span class="line">输入 CRLF 时输出 \r\n</span><br><span class="line"></span><br><span class="line">LF:</span><br><span class="line">输入 LF 时输出 \n</span><br><span class="line">输入 CRLF 时输出 \n</span><br><span class="line"></span><br><span class="line">CRLF:</span><br><span class="line">输入 LF 时输出 \r\n</span><br><span class="line">输入 CRLF 时输出 \r\n</span><br></pre></td></tr></table></figure>
+<h3 id="module-net-variable-alignment"><code>--module_net_variable_alignment</code></h3>
+<p><code>AlignmentPolicy</code> · 默认 <code>infer</code>　对齐模块、接口、生成块和包中的线网与变量声明。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">align:</span><br><span class="line">logic        valid;</span><br><span class="line">logic [15:0] data;</span><br><span class="line"></span><br><span class="line">flush-left:</span><br><span class="line">logic valid;</span><br><span class="line">logic [15:0] data;</span><br><span class="line"></span><br><span class="line">preserve:</span><br><span class="line">logic   valid;</span><br><span class="line">logic [15:0] data;</span><br><span class="line"></span><br><span class="line">infer:</span><br><span class="line">logic valid;</span><br><span class="line">logic [15:0] data;</span><br></pre></td></tr></table></figure>
+<h3 id="named-parameter-alignment"><code>--named_parameter_alignment</code></h3>
+<p><code>AlignmentPolicy</code> · 默认 <code>infer</code>　对齐实例具名参数的左括号。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">align:</span><br><span class="line">.W         (8),</span><br><span class="line">.FIFO_DEPTH(16)</span><br><span class="line"></span><br><span class="line">flush-left:</span><br><span class="line">.W(8),</span><br><span class="line">.FIFO_DEPTH(16)</span><br><span class="line"></span><br><span class="line">preserve:</span><br><span class="line">.W( 8 ),</span><br><span class="line">.FIFO_DEPTH(16)</span><br><span class="line"></span><br><span class="line">infer:</span><br><span class="line">.W(8),</span><br><span class="line">.FIFO_DEPTH(16)</span><br></pre></td></tr></table></figure>
+<h3 id="named-parameter-indentation"><code>--named_parameter_indentation</code></h3>
+<p><code>IndentationStyle</code> · 默认 <code>wrap</code>　例化时具名参数的缩进。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">indent:</span><br><span class="line">fifo #(</span><br><span class="line">  .W(8),</span><br><span class="line">  .N(4)</span><br><span class="line">) u_fifo ();</span><br><span class="line"></span><br><span class="line">wrap:</span><br><span class="line">fifo #(</span><br><span class="line">    .W(8),</span><br><span class="line">    .N(4)</span><br><span class="line">) u_fifo ();</span><br></pre></td></tr></table></figure>
+<h3 id="named-port-alignment"><code>--named_port_alignment</code></h3>
+<p><code>AlignmentPolicy</code> · 默认 <code>infer</code>　对齐实例具名端口连接的左括号。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">align:</span><br><span class="line">.clk       (ck),</span><br><span class="line">.data_ready(ready)</span><br><span class="line"></span><br><span class="line">flush-left:</span><br><span class="line">.clk(ck),</span><br><span class="line">.data_ready(ready)</span><br><span class="line"></span><br><span class="line">preserve:</span><br><span class="line">.clk    (ck),</span><br><span class="line">.data_ready(ready)</span><br><span class="line"></span><br><span class="line">infer:</span><br><span class="line">.clk       (ck),</span><br><span class="line">.data_ready(ready)</span><br></pre></td></tr></table></figure>
+<h3 id="named-port-indentation"><code>--named_port_indentation</code></h3>
+<p><code>IndentationStyle</code> · 默认 <code>wrap</code>　例化时具名端口连接的缩进。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">indent:</span><br><span class="line">fifo u_fifo (</span><br><span class="line">  .clk(ck),</span><br><span class="line">  .rst(rn)</span><br><span class="line">);</span><br><span class="line"></span><br><span class="line">wrap:</span><br><span class="line">fifo u_fifo (</span><br><span class="line">    .clk(ck),</span><br><span class="line">    .rst(rn)</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+<h3 id="over-column-limit-penalty"><code>--over_column_limit_penalty</code></h3>
+<p><code>int</code> · 默认 <code>100</code>　超出目标行宽的代价。示例设 <code>--column_limit=25 --try_wrap_long_lines=true</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">1:</span><br><span class="line">  assign sum = a + b + carry_in;</span><br><span class="line"></span><br><span class="line">100:</span><br><span class="line">  assign sum = a + b +</span><br><span class="line">      carry_in;</span><br></pre></td></tr></table></figure>
+<h3 id="parameter-declaration-alignment"><code>--parameter_declaration_alignment</code></h3>
+<p><code>AlignmentPolicy</code> · 默认 <code>infer</code>　对齐模块、接口、生成块和包内部的 <code>parameter</code> 与 <code>localparam</code>，不影响类体或头部形参。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">align:</span><br><span class="line">localparam int W     = 8;</span><br><span class="line">localparam int DEPTH = 16;</span><br><span class="line"></span><br><span class="line">flush-left:</span><br><span class="line">localparam int W = 8;</span><br><span class="line">localparam int DEPTH = 16;</span><br><span class="line"></span><br><span class="line">preserve:</span><br><span class="line">localparam int W=8;</span><br><span class="line">localparam int     DEPTH=16;</span><br><span class="line"></span><br><span class="line">infer:</span><br><span class="line">localparam int W     = 8;</span><br><span class="line">localparam int DEPTH = 16;</span><br></pre></td></tr></table></figure>
+<h3 id="port-declarations-alignment"><code>--port_declarations_alignment</code></h3>
+<p><code>AlignmentPolicy</code> · 默认 <code>infer</code>　对齐端口声明中的方向、类型、位宽和名称。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">align:</span><br><span class="line">input  logic        clk,</span><br><span class="line">output logic [15:0] dout</span><br><span class="line"></span><br><span class="line">flush-left:</span><br><span class="line">input logic clk,</span><br><span class="line">output logic [15:0] dout</span><br><span class="line"></span><br><span class="line">preserve:</span><br><span class="line">input logic   clk,</span><br><span class="line">output logic [15:0] dout</span><br><span class="line"></span><br><span class="line">infer:</span><br><span class="line">input logic clk,</span><br><span class="line">output logic [15:0] dout</span><br></pre></td></tr></table></figure>
+<h3 id="port-declarations-indentation"><code>--port_declarations_indentation</code></h3>
+<p><code>IndentationStyle</code> · 默认 <code>wrap</code>　模块定义中的端口缩进。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">indent:</span><br><span class="line">module fifo (</span><br><span class="line">  input logic clk,</span><br><span class="line">  input logic rst</span><br><span class="line">);</span><br><span class="line"></span><br><span class="line">wrap:</span><br><span class="line">module fifo (</span><br><span class="line">    input logic clk,</span><br><span class="line">    input logic rst</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+<h3 id="port-declarations-right-align-packed-dimensions"><code>--port_declarations_right_align_packed_dimensions</code></h3>
+<p><code>bool</code> · 默认 <code>false</code>　右对齐变量名前的 packed 维度。示例固定 <code>--port_declarations_alignment=align</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">true:</span><br><span class="line">input bit [1:0][7:0] a,</span><br><span class="line">input bit      [3:0] b</span><br><span class="line"></span><br><span class="line">false:</span><br><span class="line">input bit [1:0][7:0] a,</span><br><span class="line">input bit [3:0]      b</span><br></pre></td></tr></table></figure>
+<h3 id="port-declarations-right-align-unpacked-dimensions"><code>--port_declarations_right_align_unpacked_dimensions</code></h3>
+<p><code>bool</code> · 默认 <code>false</code>　右对齐变量名后的 unpacked 维度。示例固定 <code>--port_declarations_alignment=align</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">true:</span><br><span class="line">input bit a[4][8],</span><br><span class="line">input bit b   [2]</span><br><span class="line"></span><br><span class="line">false:</span><br><span class="line">input bit a[4][8],</span><br><span class="line">input bit b[2]</span><br></pre></td></tr></table></figure>
+<h3 id="struct-union-members-alignment"><code>--struct_union_members_alignment</code></h3>
+<p><code>AlignmentPolicy</code> · 默认 <code>infer</code>　对齐 <code>struct</code> 和 <code>union</code> 的成员声明。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">align:</span><br><span class="line">logic        valid;</span><br><span class="line">logic [15:0] data;</span><br><span class="line"></span><br><span class="line">flush-left:</span><br><span class="line">logic valid;</span><br><span class="line">logic [15:0] data;</span><br><span class="line"></span><br><span class="line">preserve:</span><br><span class="line">logic   valid;</span><br><span class="line">logic [15:0] data;</span><br><span class="line"></span><br><span class="line">infer:</span><br><span class="line">logic valid;</span><br><span class="line">logic [15:0] data;</span><br></pre></td></tr></table></figure>
+<h3 id="try-wrap-long-lines"><code>--try_wrap_long_lines</code></h3>
+<p><code>bool</code> · 默认 <code>false</code>　尝试拆分超长表达式。示例设 <code>--column_limit=21</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">true:</span><br><span class="line">  assign sum = a +</span><br><span class="line">      b + carry_in;</span><br><span class="line"></span><br><span class="line">false:</span><br><span class="line">  assign sum = a + b + carry_in;</span><br></pre></td></tr></table></figure>
+<h3 id="wrap-end-else-clauses"><code>--wrap_end_else_clauses</code></h3>
+<p><code>bool</code> · 默认 <code>false</code>　将 <code>end</code> 和 <code>else</code> 分到两行。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">true:</span><br><span class="line">if (en) begin</span><br><span class="line">  y = d;</span><br><span class="line">end</span><br><span class="line">else begin</span><br><span class="line">  y = 0;</span><br><span class="line">end</span><br><span class="line"></span><br><span class="line">false:</span><br><span class="line">if (en) begin</span><br><span class="line">  y = d;</span><br><span class="line">end else begin</span><br><span class="line">  y = 0;</span><br><span class="line">end</span><br></pre></td></tr></table></figure>
+<h3 id="wrap-spaces"><code>--wrap_spaces</code></h3>
+<p><code>int</code> · 默认 <code>4</code>　续行额外缩进的空格数。示例设 <code>--column_limit=21 --try_wrap_long_lines=true</code>。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">2:</span><br><span class="line">  assign sum = a +</span><br><span class="line">    b + carry_in;</span><br><span class="line"></span><br><span class="line">4:</span><br><span class="line">  assign sum = a +</span><br><span class="line">      b + carry_in;</span><br></pre></td></tr></table></figure>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://blog.esing.dev">Esing</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blog.esing.dev/2026/11/21/verible-formatter-options/">https://blog.esing.dev/2026/11/21/verible-formatter-options/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://blog.esing.dev" target="_blank">Esing的小站</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Verilog/">Verilog</a><a class="post-meta__tags" href="/tags/SystemVerilog/">SystemVerilog</a><a class="post-meta__tags" href="/tags/%E6%95%B0%E5%AD%97%E9%80%BB%E8%BE%91%E7%94%B5%E8%B7%AF/">数字逻辑电路</a><a class="post-meta__tags" href="/tags/VSCode/">VSCode</a><a class="post-meta__tags" href="/tags/Verible/">Verible</a></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/10/15/vcsserver/" title="从零开始搭建Synopsys数字EDA开发环境"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://opic.esing.dev/img/chip1_261016_1720_ft5S.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">从零开始搭建Synopsys数字EDA开发环境</div></div><div class="info-2"><div class="info-item-1">所有资源均为网络资源转载。如有侵权请第一时间联系。 本教程与所用的工具仅用于学习探讨，严禁用于商业用途。        前言 学校太抠了，只给模拟组分Cadence服务器，数字组就自求多福吧。 哪有福 那就只能自己搜集一通资料自己来了。 参考资料如下： synopsys2022安装方法简单说明 - EETOP [Windows] Synopsys License Generator - EETOP SynopsysMonoSlayer v24.09 request - EETOP 装机（硬件） 既然是从零开始，那直接闲置机子耍起嘛。在组里不用的旧主机里刨了半天刨了个i5-9400F。没核显不行，装显卡驱动可能就要老半天。继续刨，又刨出来个i5-11400，六核十二线程，不过只有区区16GB内存。如果大家都挂仿真、综合任务的话，肯定是不够的。 找师兄要了两条内存条，一条英睿达一条七彩虹。拿磨砂橡皮擦擦，待会用。 先换硅脂。散热器很好拆，是小型散热器，最上面是风扇往外吹。拆下来一看，硅脂其实还是湿的，感觉没换太久，但拆都拆了不能再放回去，只能顺手涂一下。之前淘宝买了10块钱30g的高...</div></div></div></a><a class="pagination-related" href="/2026/12/19/antigravity-qrcode/" title="琪露诺都能看懂的 Google Antigravity 手机验证"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://imgrandom.esing.dev/2021/22" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">琪露诺都能看懂的 Google Antigravity 手机验证</div></div><div class="info-2"><div class="info-item-1">前言 最近加了同学的家庭组，也是体验了一下极其猫 Gemini。WebChat 的活人感超强，设计方案也很棒，没事就可以聊天用，比 ChatGPT 体验好很多。 但登录反重力时，提示说要额外的验证。点进去一看，是手机扫码验证和活体视频验证。后者根本拉不起来，一直400错误，只能用前者过验证了。 手机验证 点开第一个二维码验证，它会让你用手机扫码，如果直接扫码访问对应的地址，会自动拉起手机短信应用，要向指定电话号码发送短信。但目标手机号都是+1的五位数手机号，无法发送。应该怎么办呢？ 获取链接 首先需要电脑挂上港澳/新加坡的梯子。这三个地方的手机号，国内号码可以通过加上国家代码前缀的方式发送过去（需要开启国际短信功能，每条1-2CNY）。 接着，在弹出二维码后，我们随便选择一个在线识别二维码的网站，扫码后获取连接，类似如下： https://accounts.google.com/devicephoneverification/begin?flow=browser&amp;plt=0d000721&amp;dsh=114514:19191810&amp;hl=zh-CN 随后打开浏...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2025/12/28/corecat-drawer/" title="CoreCat：画模块电路的好帮手"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://pic.esing.dev/img/CoreCat_251228_1645_WqLy.png" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-28</div><div class="info-item-2">CoreCat：画模块电路的好帮手</div></div><div class="info-2"><div class="info-item-1">Drag modules, edit ports, connect wires, and fxxk Visio.</div></div></div></a><a class="pagination-related" href="/2026/10/15/vcsserver/" title="从零开始搭建Synopsys数字EDA开发环境"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://opic.esing.dev/img/chip1_261016_1720_ft5S.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-10-15</div><div class="info-item-2">从零开始搭建Synopsys数字EDA开发环境</div></div><div class="info-2"><div class="info-item-1">所有资源均为网络资源转载。如有侵权请第一时间联系。 本教程与所用的工具仅用于学习探讨，严禁用于商业用途。        前言 学校太抠了，只给模拟组分Cadence服务器，数字组就自求多福吧。 哪有福 那就只能自己搜集一通资料自己来了。 参考资料如下： synopsys2022安装方法简单说明 - EETOP [Windows] Synopsys License Generator - EETOP SynopsysMonoSlayer v24.09 request - EETOP 装机（硬件） 既然是从零开始，那直接闲置机子耍起嘛。在组里不用的旧主机里刨了半天刨了个i5-9400F。没核显不行，装显卡驱动可能就要老半天。继续刨，又刨出来个i5-11400，六核十二线程，不过只有区区16GB内存。如果大家都挂仿真、综合任务的话，肯定是不够的。 找师兄要了两条内存条，一条英睿达一条七彩虹。拿磨砂橡皮擦擦，待会用。 先换硅脂。散热器很好拆，是小型散热器，最上面是风扇往外吹。拆下来一看，硅脂其实还是湿的，感觉没换太久，但拆都拆了不能再放回去，只能顺手涂一下。之前淘宝买了10块钱30g的高...</div></div></div></a><a class="pagination-related" href="/2025/12/05/riscvcod-p4/" title="从零开始学RISC：第四篇"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://pic.esing.dev/img/128470225_p0_250408_0130_fLZB.avif" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-05</div><div class="info-item-2">从零开始学RISC：第四篇</div></div><div class="info-2"><div class="info-item-1">从零构建前的准备 设计思路 理论知识已经准备好了，接下来该开始实践了。 如何从零开始写一个CPU？ 首先要明确ISA架构：我们需要支持哪些指令？RV32的拓展很多很多，比如MIAFD等等。我们可以实现一个“精简版”的RV32I指令集CPU——连里面的ecall和ebreak都不实现。只要满足基础的38条（甚至只支持lw/sw，不考虑非对齐访存），就能运行80%的C语言程序。至于Zicsr扩展和M扩展等，在构建完毕后再考虑。 然后，是微架构设计：是做单周期还是多周期，亦或者流水线？是做顺序还是乱序？单发射还是多发射？饭要一口口吃，步子迈太大了容易扯着蛋。因此，做一个经典的五级流水线、顺序单发射的CPU即可。 然后，保持一个清醒的头脑。即使是一个最简单的RV32ICPU，也需要不下于10个模块。所有的代码加起来可能连3000行都不到，但是其中的连线无比复杂。如果不在写之前就想好，很容易莫名其妙地丢掉一条连线、一个端口，然后看波形debug半天。 时刻要记住：切不可“只见树木、不见森林”——不建议一个一个模块写，而是创建好文件后问自己：  这个模块的功能是什么？ 这个模块是组合逻辑电路...</div></div></div></a><a class="pagination-related" href="/2026/04/02/riscvcod-p18/" title="从零开始学RISC：第十八篇"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://pic.esing.dev/img/128470225_p0_250408_0130_fLZB.avif" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-04-02</div><div class="info-item-2">从零开始学RISC：第十八篇</div></div><div class="info-2"><div class="info-item-1">分支预测：预见1 一个程序中的指令之间存在相关性，如时间相关性和空间相关性。对于循环语句，一次次的跳转其实是类似的，只有到达极限才会停下来。直接让CPU预测程序下一步干什么，然后运行，而不是傻乎乎的等待，这样子可以显著提高运行效率——大多数情况下是的。 既然如此，我们的分支预测器一定要早于分支结果计算出来就生效。因此，需要将其放在ID级。 静态预测器 静态预测器很傻，但也很老实：它是“一根筋”，只会预测分支要么跳转、要么不跳转，自己不会做出改变。 我们需要留出哪些接口？需要判断当前指令是否为分支指令，以及输出。 123456789101112131415161718192021222324252627282930313233343536module Static_Predictor #(    parameter int unsigned META_BITS = 8) (    input  logic                 clk,    input  logic                 rst_n,    input  logic              ...</div></div></div></a><a class="pagination-related" href="/2025/12/12/riscvcod-p10/" title="从零开始学RISC：第十篇"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://pic.esing.dev/img/128470225_p0_250408_0130_fLZB.avif" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-12</div><div class="info-item-2">从零开始学RISC：第十篇</div></div><div class="info-2"><div class="info-item-1">让我访问！ 对于L-Type和S-Type，我们只支持了lw/sw，它们的兄弟姐妹lb/lbu/lh/lhu/sb/sh还没支持。 我们需要准备一个模块专门用来处理这些非字节存取。在前面ID级传出的sl_type信号终于能派上用场了。 这里有个小技巧：定义存取类型时，用高位来分辨是读还是写，剩下的读写类型一定程度上可以合并。 存取控制模块 LoadStoreUnit.sv 考虑到数据的存取都在MEM级完成，我们需要将模块放置在MEM级。我们要传入来自EX级的待存数据，对其进行适当移位，好将数据存放到合适位置，并根据dram_we和sl_type来将1位写使能dram_we转换为4位的按位写使能dram_we_strbe。 对于读出的数据，还要判断是有符号还是无符号读取。 1234567891011121314151617181920212223242526272829303132333435363738394041424344454647484950515253545556575859606162636465666768697071727374757677787980818283...</div></div></div></a><a class="pagination-related" href="/2025/12/11/riscvcod-p9/" title="从零开始学RISC：第九篇"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://pic.esing.dev/img/128470225_p0_250408_0130_fLZB.avif" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-11</div><div class="info-item-2">从零开始学RISC：第九篇</div></div><div class="info-2"><div class="info-item-1">综合器说好，那才是真好 模块综合 写出的HDL代码需要送入综合器中，生成实际的门电路。综合器会在这个过程中推测你写的代码，并帮你进行一定的优化，最终生成文件。 这里选择开源的Yosys进行综合。官方没有发布适用于Windows的二进制可执行文件，但是Python的WASM库有，虽然是给WebAssembly环境准备的，需要电脑上有wasmtime才行。编写一个综合脚本： 1234567891011121314151617181920212223242526272829303132333435363738# 读取所有模块（不需要 -formal）read_slang ./user/src/include/defines.svhread_slang ./user/src/PC.svread_slang ./user/src/IROM.svread_slang ./user/src/PR_IF_ID.svread_slang ./user/src/Decoder.svread_slang ./user/src/imm_extender.svread_slang ./user/src/R...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="waline-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/avatar.avif" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Esing</div><div class="author-info-description">咱也不知道写点啥 (＠_＠;)</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">255</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">229</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Zxis233"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Zxis233" target="_blank" title="Github"><i class="fab fa-github" style="color: #ff80ac;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #ff80ac;"></i></a><a class="social-icon" href="mailto:esing@mail.esing.dev" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #ff80ac;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content"><p><b>将音乐解析 API 修改为自建版！</b><br><b>迁移到最新的Hexo 与 Butterfly！</b><br><b>添加了黑幕样式以优化文章内容！</b></p></div></div><div class="card-widget colo-info" id="colo-info"><div class="item-headline"><i class="fas fa-satellite-dish fa-flip-360"></i><span>Cloudflare 节点信息</span></div><div class="item-content"><div class="webinfo" data-cf-fields data-pangu-ignore>
+  <div class="webinfo-item"><div class="item-name">访问 IP :</div><div class="item-count" id="cf-ip">—</div></div>
+  <div class="webinfo-item"><div class="item-name">访问地区 :</div><div class="item-count" id="cf-loc">—</div></div>
+  <div class="webinfo-item"><div class="item-name">CDN 节点 :</div><div class="item-count" id="cf-colo">—</div></div>
+  <div class="webinfo-item"><div class="item-name">TLS 协议 :</div><div class="item-count" id="cf-tls">—</div></div>
+  <div class="webinfo-item"><div class="item-name">WARP :</div><div class="item-count" id="cf-warp">—</div></div>
+</div>
+<p data-cf-status role="status" aria-live="polite">节点信息需要 JavaScript 才能加载</p>
+<button type="button" data-cf-retry hidden>重试</button>
+</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">前言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AC%E5%85%B1%E5%8F%96%E5%80%BC"><span class="toc-number">2.</span> <span class="toc-text">公共取值</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%B7%E5%BC%8F%E9%80%89%E9%A1%B9"><span class="toc-number">3.</span> <span class="toc-text">样式选项</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#alignment-group-boundary"><span class="toc-number">3.1.</span> <span class="toc-text">--alignment_group_boundary</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#assignment-statement-alignment"><span class="toc-number">3.2.</span> <span class="toc-text">--assignment_statement_alignment</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#case-items-alignment"><span class="toc-number">3.3.</span> <span class="toc-text">--case_items_alignment</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#class-member-variable-alignment"><span class="toc-number">3.4.</span> <span class="toc-text">--class_member_variable_alignment</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#class-parameter-space"><span class="toc-number">3.5.</span> <span class="toc-text">--class_parameter_space</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#column-limit"><span class="toc-number">3.6.</span> <span class="toc-text">--column_limit</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#compact-indexing-and-selections"><span class="toc-number">3.7.</span> <span class="toc-text">--compact_indexing_and_selections</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#distribution-items-alignment"><span class="toc-number">3.8.</span> <span class="toc-text">--distribution_items_alignment</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#enum-assignment-statement-alignment"><span class="toc-number">3.9.</span> <span class="toc-text">--enum_assignment_statement_alignment</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#expand-coverpoints"><span class="toc-number">3.10.</span> <span class="toc-text">--expand_coverpoints</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#formal-parameters-alignment"><span class="toc-number">3.11.</span> <span class="toc-text">--formal_parameters_alignment</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#formal-parameters-indentation"><span class="toc-number">3.12.</span> <span class="toc-text">--formal_parameters_indentation</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#indentation-spaces"><span class="toc-number">3.13.</span> <span class="toc-text">--indentation_spaces</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#line-break-penalty"><span class="toc-number">3.14.</span> <span class="toc-text">--line_break_penalty</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#line-terminator"><span class="toc-number">3.15.</span> <span class="toc-text">--line_terminator</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#module-net-variable-alignment"><span class="toc-number">3.16.</span> <span class="toc-text">--module_net_variable_alignment</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#named-parameter-alignment"><span class="toc-number">3.17.</span> <span class="toc-text">--named_parameter_alignment</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#named-parameter-indentation"><span class="toc-number">3.18.</span> <span class="toc-text">--named_parameter_indentation</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#named-port-alignment"><span class="toc-number">3.19.</span> <span class="toc-text">--named_port_alignment</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#named-port-indentation"><span class="toc-number">3.20.</span> <span class="toc-text">--named_port_indentation</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#over-column-limit-penalty"><span class="toc-number">3.21.</span> <span class="toc-text">--over_column_limit_penalty</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#parameter-declaration-alignment"><span class="toc-number">3.22.</span> <span class="toc-text">--parameter_declaration_alignment</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#port-declarations-alignment"><span class="toc-number">3.23.</span> <span class="toc-text">--port_declarations_alignment</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#port-declarations-indentation"><span class="toc-number">3.24.</span> <span class="toc-text">--port_declarations_indentation</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#port-declarations-right-align-packed-dimensions"><span class="toc-number">3.25.</span> <span class="toc-text">--port_declarations_right_align_packed_dimensions</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#port-declarations-right-align-unpacked-dimensions"><span class="toc-number">3.26.</span> <span class="toc-text">--port_declarations_right_align_unpacked_dimensions</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#struct-union-members-alignment"><span class="toc-number">3.27.</span> <span class="toc-text">--struct_union_members_alignment</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#try-wrap-long-lines"><span class="toc-number">3.28.</span> <span class="toc-text">--try_wrap_long_lines</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#wrap-end-else-clauses"><span class="toc-number">3.29.</span> <span class="toc-text">--wrap_end_else_clauses</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#wrap-spaces"><span class="toc-number">3.30.</span> <span class="toc-text">--wrap_spaces</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline" style="font-weight: bold;"><i class="fas fa-history fa-spin fa-spin-reverse"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/19/antigravity-qrcode/" title="琪露诺都能看懂的 Google Antigravity 手机验证"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://imgrandom.esing.dev/2021/22" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="琪露诺都能看懂的 Google Antigravity 手机验证"/></a><div class="content"><a class="title" href="/2026/12/19/antigravity-qrcode/" title="琪露诺都能看懂的 Google Antigravity 手机验证">琪露诺都能看懂的 Google Antigravity 手机验证</a><time datetime="2026-12-19T05:38:15.938Z" title="更新于 2026-12-19 13:38:15">2026-12-19</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/21/verible-formatter-options/" title="Verible全格式化参数对照"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://webpn.esing.dev/img/122019708_p0_20240919_2352.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Verible全格式化参数对照"/></a><div class="content"><a class="title" href="/2026/11/21/verible-formatter-options/" title="Verible全格式化参数对照">Verible全格式化参数对照</a><time datetime="2026-12-19T04:53:34.838Z" title="更新于 2026-12-19 12:53:34">2026-12-19</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/15/vcsserver/" title="从零开始搭建Synopsys数字EDA开发环境"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://opic.esing.dev/img/chip1_261016_1720_ft5S.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="从零开始搭建Synopsys数字EDA开发环境"/></a><div class="content"><a class="title" href="/2026/10/15/vcsserver/" title="从零开始搭建Synopsys数字EDA开发环境">从零开始搭建Synopsys数字EDA开发环境</a><time datetime="2026-12-19T04:53:33.297Z" title="更新于 2026-12-19 12:53:33">2026-12-19</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/13/starport-p12/" title="[星港游记] 0813 英仙座流星雨"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://webpn.esing.dev/img/starport.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="[星港游记] 0813 英仙座流星雨"/></a><div class="content"><a class="title" href="/2026/08/13/starport-p12/" title="[星港游记] 0813 英仙座流星雨">[星港游记] 0813 英仙座流星雨</a><time datetime="2026-12-19T04:51:53.811Z" title="更新于 2026-12-19 12:51:53">2026-12-19</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/12/28/corecat-drawer/" title="CoreCat：画模块电路的好帮手"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://pic.esing.dev/img/CoreCat_251228_1645_WqLy.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="CoreCat：画模块电路的好帮手"/></a><div class="content"><a class="title" href="/2025/12/28/corecat-drawer/" title="CoreCat：画模块电路的好帮手">CoreCat：画模块电路的好帮手</a><time datetime="2026-12-19T04:51:37.971Z" title="更新于 2026-12-19 12:51:37">2026-12-19</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(https://pic.esing.dev/img/87257672_p0_2023-4-16_1808_qmfhwf6v6g.avif);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2023 - 2026 By Esing</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></span></div><div class="footer_custom_text">Deployed On <a href="https://pages.cloudflare.com/" target="_blank">Cloudflare Pages</a><a href="https://icp.gov.moe/?keyword=20237860" target="_blank"><br /><br /> 萌 ICP 备 20237860 号 </a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div id="rightMenu" role="menu" aria-label="页面操作" hidden data-min-width="0" data-random-url="/js/random-posts.json"><div class="rightMenu-group rightMenu-small" role="group" aria-label="页面导航"><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="back" aria-label="返回" title="返回"><i class="fas fa-arrow-left" aria-hidden="true"></i><span>返回</span></button><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="forward" aria-label="前进" title="前进"><i class="fas fa-arrow-right" aria-hidden="true"></i><span>前进</span></button><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="reload" aria-label="刷新" title="刷新"><i class="fas fa-rotate-right" aria-hidden="true"></i><span>刷新</span></button><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="top" aria-label="回到顶部" title="回到顶部"><i class="fas fa-arrow-up" aria-hidden="true"></i><span>回到顶部</span></button></div><div class="rightMenu-group rightMenu-line" role="group" aria-label="选中文字" data-group="selection" hidden><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="copy-selection" aria-label="复制选中文字" title="复制选中文字"><i class="fas fa-copy" aria-hidden="true"></i><span>复制选中文字</span></button><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="search" aria-label="百度搜索" title="百度搜索"><i class="rightmenu-baidu" aria-hidden="true"></i><span>百度搜索</span></button></div><div class="rightMenu-group rightMenu-line" role="group" aria-label="选中的网址" data-group="selected-url" hidden><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="open-selection" aria-label="转到选中网址" title="转到选中网址"><i class="fas fa-link" aria-hidden="true"></i><span>转到选中网址</span></button></div><div class="rightMenu-group rightMenu-line" role="group" aria-label="链接操作" data-group="link" hidden><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="open-link" aria-label="新标签打开链接" title="新标签打开链接"><i class="fas fa-up-right-from-square" aria-hidden="true"></i><span>新标签打开链接</span></button><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="copy-link" aria-label="复制链接" title="复制链接"><i class="fas fa-copy" aria-hidden="true"></i><span>复制链接</span></button></div><div class="rightMenu-group rightMenu-line" role="group" aria-label="图片操作" data-group="image" hidden><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="open-image" aria-label="新标签打开图片" title="新标签打开图片"><i class="fas fa-image" aria-hidden="true"></i><span>新标签打开图片</span></button><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="copy-image" aria-label="复制图片链接" title="复制图片链接"><i class="fas fa-copy" aria-hidden="true"></i><span>复制图片链接</span></button></div><div class="rightMenu-group rightMenu-line" role="group" aria-label="页面功能"><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="copy-page" aria-label="复制本文地址" title="复制本文地址"><i class="fas fa-link" aria-hidden="true"></i><span>复制本文地址</span></button><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="random" aria-label="随便逛逛" title="随便逛逛"><i class="fas fa-paper-plane" aria-hidden="true"></i><span>随便逛逛</span></button><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="dark" aria-label="昼夜切换" title="昼夜切换"><i class="fas fa-moon" aria-hidden="true"></i><span>昼夜切换</span></button><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="read" aria-label="阅读模式" title="阅读模式"><i class="fas fa-book" aria-hidden="true"></i><span>阅读模式</span></button><button class="rightMenu-item" type="button" role="menuitem" tabindex="-1" data-action="fullscreen" aria-label="进入全屏" title="进入全屏"><i class="fas fa-expand" aria-hidden="true"></i><span>进入全屏</span></button></div></div><div id="rightmenu-status" role="status" aria-live="polite" aria-atomic="true"></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.14/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><script src="/vendor/pangu/pangu.umd.js?v=10.4.1" defer></script><script src="/js/pangu-spacing.js?v=10.4.1" defer data-field="post"></script><div class="js-pjax"><script>(async () => {
+  const showKatex = () => {
+    document.querySelectorAll('#article-container .katex').forEach(el => el.classList.add('katex-show'))
+  }
+
+  if (!window.katex_js_css) {
+    window.katex_js_css = true
+    await btf.getCSS('https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css')
+    if (false) {
+      await btf.getScript('https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/copy-tex.min.js')
+    }
+  }
+
+  showKatex()
+})()</script><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.innerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+
+    setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    // Clean up previous event listeners and pending frames
+    if (wrap.__mermaidAbortController) {
+      wrap.__mermaidAbortController.abort()
+      if (wrap.__mermaidRafId) cancelAnimationFrame(wrap.__mermaidRafId)
+    }
+    const ac = new AbortController()
+    wrap.__mermaidAbortController = ac
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+    // Disable default gestures to prevent scroll chaining and pinch-zoom penetration in Chrome
+    svg.style.touchAction = 'none'
+
+    // Cache BoundingClientRect, throttled on scroll to reduce reflow
+    let cachedRect = svg.getBoundingClientRect()
+    let rectDirty = false
+    const markRectDirty = () => { rectDirty = true }
+    window.addEventListener('resize', markRectDirty, { signal: ac.signal })
+    window.addEventListener('scroll', markRectDirty, { signal: ac.signal, capture: true })
+    const getRect = () => {
+      if (rectDirty) {
+        cachedRect = svg.getBoundingClientRect()
+        rectDirty = false
+      }
+      return cachedRect
+    }
+
+    // Precompute clamp bounds from initial viewBox
+    const minW = initVb[2] * 0.1
+    const maxW = initVb[2] * 10
+    const minH = initVb[3] * 0.1
+    const maxH = initVb[3] * 10
+    const clampVb = vb => {
+      const out = vb.slice()
+      out[2] = clamp(out[2], minW, maxW)
+      out[3] = clamp(out[3], minH, maxH)
+      return out
+    }
+
+    // Throttle DOM updates using requestAnimationFrame
+    let pendingVb = null
+    let rafId = null
+    const applyVb = () => {
+      if (pendingVb) {
+        wrap.__mermaidCurViewBox = pendingVb
+        setSvgViewBox(svg, pendingVb)
+        pendingVb = null
+      }
+      rafId = null
+      wrap.__mermaidRafId = null
+    }
+    const setCurVb = vb => {
+      pendingVb = clampVb(vb)
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyVb)
+        wrap.__mermaidRafId = rafId
+      }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      lastPointerX: 0,
+      lastPointerY: 0
+    }
+
+    const onPointerDown = e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      const curVb = wrap.__mermaidCurViewBox
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (state.pointers.size === 1) {
+        state.startVb = curVb.slice()
+        state.lastPointerX = e.clientX
+        state.lastPointerY = e.clientY
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = curVb.slice()
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = state.pointers.values().next().value
+        const dxClient = p.x - state.lastPointerX
+        const dyClient = p.y - state.lastPointerY
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+        const dx = dxClient * (curVb[2] / rect.width)
+        const dy = dyClient * (curVb[3] / rect.height)
+        setCurVb([curVb[0] - dx, curVb[1] - dy, curVb[2], curVb[3]])
+        return
+      }
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const px = curVb[0] + (cx - rect.left) * (curVb[2] / rect.width)
+        const py = curVb[1] + (cy - rect.top) * (curVb[3] / rect.height)
+        setCurVb(zoomAtPoint(state.startVb, factor, px, py))
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      // Release PointerCapture to avoid event capture anomalies
+      if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) {
+        svg.releasePointerCapture(e.pointerId)
+      }
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+      } else if (state.pointers.size === 1) {
+        const p = state.pointers.values().next().value
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+      }
+    }
+
+    const onWheel = e => {
+      // Prevent event bubbling from triggering external scroll
+      e.preventDefault()
+      e.stopPropagation()
+      // Normalize deltaY across deltaMode (Chrome uses pixels, Safari uses lines)
+      let delta = e.deltaY
+      if (e.deltaMode === 1) delta *= 16
+      else if (e.deltaMode === 2) delta *= 400
+
+      // Continuous zoom factor: smoother than fixed 1.1/0.9 steps
+      const zoomFactor = Math.pow(1.001, delta)
+
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      const px = curVb[0] + (e.clientX - rect.left) * (curVb[2] / rect.width)
+      const py = curVb[1] + (e.clientY - rect.top) * (curVb[3] / rect.height)
+      setCurVb(zoomAtPoint(curVb, zoomFactor, px, py))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (init) setCurVb(init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown, { signal: ac.signal })
+    svg.addEventListener('pointermove', onPointerMove, { signal: ac.signal })
+    svg.addEventListener('pointerup', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('pointercancel', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('wheel', onWheel, { passive: false, signal: ac.signal })
+    svg.addEventListener('dblclick', onDblClick, { signal: ac.signal })
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const mode = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+    const themes = {"light":"base","dark":"base"}
+    const palettes = {"light":{"darkMode":false,"background":"#ffffff","textColor":"#2b3037","primaryColor":"#fff5f8","primaryTextColor":"#29313a","primaryBorderColor":"#d96a91","secondaryColor":"#ecfbf5","secondaryTextColor":"#213c34","secondaryBorderColor":"#269c78","tertiaryColor":"#f7f9fb","tertiaryTextColor":"#2b3037","tertiaryBorderColor":"#cfd8e3","lineColor":"#64717d","defaultLinkColor":"#64717d","titleColor":"#26323a","edgeLabelBackground":"#ffffff","clusterBkg":"#fbfcfd","clusterBorder":"#dbe3ea","noteBkgColor":"#fff8df","noteTextColor":"#3a3428","noteBorderColor":"#d6b25a","actorBkg":"#fff5f8","actorBorder":"#d96a91","actorTextColor":"#29313a","actorLineColor":"#8b96a3","signalColor":"#64717d","signalTextColor":"#2b3037","labelBoxBkgColor":"#f7f9fb","labelBoxBorderColor":"#dbe3ea","labelTextColor":"#2b3037","loopTextColor":"#2b3037","activationBkgColor":"#ecfbf5","activationBorderColor":"#269c78"},"dark":{"darkMode":true,"background":"#171a1f","textColor":"#e6edf3","primaryColor":"#33242c","primaryTextColor":"#f7eaf0","primaryBorderColor":"#f08cab","secondaryColor":"#1c332d","secondaryTextColor":"#e5f8f1","secondaryBorderColor":"#5bcaa0","tertiaryColor":"#20262e","tertiaryTextColor":"#e6edf3","tertiaryBorderColor":"#3b4652","lineColor":"#a7b1bc","defaultLinkColor":"#a7b1bc","titleColor":"#f0f4f8","edgeLabelBackground":"#171a1f","clusterBkg":"#1b2027","clusterBorder":"#323d48","noteBkgColor":"#352d1e","noteTextColor":"#f4e9c8","noteBorderColor":"#c8a856","actorBkg":"#33242c","actorBorder":"#f08cab","actorTextColor":"#f7eaf0","actorLineColor":"#687482","signalColor":"#c7d0d9","signalTextColor":"#e6edf3","labelBoxBkgColor":"#20262e","labelBoxBorderColor":"#3b4652","labelTextColor":"#e6edf3","loopTextColor":"#e6edf3","activationBkgColor":"#1c332d","activationBorderColor":"#5bcaa0"}}
+    const theme = themes[mode]
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      // Clean up event listeners before removing old SVG
+      if (item.__mermaidAbortController) {
+        item.__mermaidAbortController.abort()
+      }
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      let config = {}
+      try {
+        config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      } catch (e) {
+        console.warn('[mermaid] failed to parse dataset.config:', e)
+      }
+      if (!config.theme) {
+        config.theme = theme
+      }
+      // Keep per-diagram overrides; do not tint an explicitly different theme.
+      if (config.theme === theme && palettes[mode]) {
+        config.themeVariables = { ...palettes[mode], ...config.themeVariables }
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+      const handleError = err => {
+        console.error(`[mermaid] render failed for block #${index}:`, err)
+        const errorEl = document.createElement('div')
+        errorEl.className = 'mermaid-error'
+        errorEl.textContent = `Mermaid render error: ${err.message || err}`
+        mermaidSrc.insertAdjacentElement('afterend', errorEl)
+      }
+
+      try {
+        const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+        // mermaid v9 and v10 compatibility
+        if (typeof renderFn === 'string') {
+          renderMermaid(renderFn)
+        } else {
+          renderFn.then(({ svg }) => renderMermaid(svg)).catch(handleError)
+        }
+      } catch (err) {
+        handleError(err)
+      }
+    })
+  }
+
+  const codeToMermaid = $article => {
+    const codeMermaidEle = $article.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    const $article = document.getElementById('article-container')
+    if (!$article) return
+
+    if (true) codeToMermaid($article)
+    const $mermaid = $article.querySelectorAll('.mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script><script>(() => {
+  let initFn = window.walineFn || null
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"search":false}
+
+  const destroyWaline = ele => ele.destroy()
+
+  const initWaline = (Fn, el = document, path = window.location.pathname) => {
+    const waline = Fn({
+      el: el.querySelector('#waline-wrap'),
+      serverURL: 'https://comment.esing.dev/',
+      pageview: false,
+      dark: 'html[data-theme="dark"]',
+      comment: false,
+      ...option,
+      path: isShuoshuo ? path : (option && option.path) || path
+    })
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyWaline = () => {
+        destroyWaline(waline)
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const loadWaline = (el, path) => {
+    if (initFn) initWaline(initFn, el, path)
+    else {
+      btf.getCSS('https://cdn.jsdelivr.net/npm/@waline/client@3.15.2/dist/waline.min.css')
+        .then(() => import('https://cdn.jsdelivr.net/npm/@waline/client@3.15.2/dist/waline.min.js'))
+        .then(({ init }) => {
+          initFn = init || Waline.init
+          initWaline(initFn, el, path)
+          window.walineFn = initFn
+        })
+    }
+  }
+
+  if (isShuoshuo) {
+    'Waline' === 'Waline'
+      ? window.shuoshuoComment = { loadComment: loadWaline } 
+      : window.loadOtherComment = loadWaline
+    return
+  }
+
+  if ('Waline' === 'Waline' || !true) {
+    if (true) btf.loadComment(document.getElementById('waline-wrap'),loadWaline)
+    else setTimeout(loadWaline, 0)
+  } else {
+    window.loadOtherComment = loadWaline
+  }
+})()</script></div><script src="/js/heimu.js" defer></script><script src="/js/meting.js" defer></script><script src="/js/music-pjax.js" defer></script><script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script><script src="/js/target-cursor.js" defer></script><script src="/js/cursor-toggle.js" defer></script><script src="/js/title.js" defer></script><script src="/js/titlelight.js" defer></script><script src="/js/autoload.js" defer></script><script src="/js/rightmenu.js" defer></script><link rel="stylesheet" href="/css/waline-custom.css"><script src="/js/cloudflare-info.js" defer></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.0"></script></div></div></body></html>
