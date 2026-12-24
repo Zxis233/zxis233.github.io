@@ -1,6 +1,7 @@
+https://blog.esing.dev/2026/10/15/vcsserver/
+https://blog.esing.dev/2026/12/25/cpr-in-christmaseve/
 https://blog.esing.dev/2026/12/19/antigravity-qrcode/
 https://blog.esing.dev/2026/11/21/verible-formatter-options/
-https://blog.esing.dev/2026/10/15/vcsserver/
 https://blog.esing.dev/2026/08/13/starport-p12/
 https://blog.esing.dev/2025/12/28/corecat-drawer/
 https://blog.esing.dev/2024/09/05/dcmos-p3/
