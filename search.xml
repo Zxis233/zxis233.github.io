@@ -27888,4 +27888,193 @@ P_{\mathrm{dynamic}} &amp;= \left[0.1 \, C_{\mathrm{logic}} + 0.02 \, C_{\mathrm
         <tag>杂谈</tag>
       </tags>
   </entry>
+  <entry>
+    <title>Oracle Always-Free 开机教程</title>
+    <url>/2026/12/26/oracle-af-setup/</url>
+    <content><![CDATA[<h2 id="前言">前言</h2>
+<a href="/2026/10/10/bili-mastercard/" title="拿下全港首张哔哩哔哩2233联名万事达！">之前</a> 申了中行的Bilibili万事达。既然是新卡头，自然要去试一下甲骨文，ABC也就ABC了。
+<p>试了两次没成功，结果换了新的邮箱+指纹浏览器纯净环境，一遍过了！</p>
+<img src="https://webp.esing.dev/img/2026-10-13_105224_261227_1134_l78l.png" alt="成功拿下甲骨文！" style="zoom: 50%;" />
+<p>但是这Oracle的面板和Azure有的一拼，极其难用，甚至网络接口啥的都得自己整。写一个简单的开机教程记录一下[剧透已隐藏]</p>
+<h2 id="配网">配网</h2>
+<p>开机之前要先配网。</p>
+<p><strong>Oracle的网络接口是出了名的难配，各种选项繁多。</strong></p>
+<h3 id="网络接口">网络接口</h3>
+<blockquote>
+<p>VCN（Virtual Cloud Network，虚拟云网络）是 Oracle 云平台中的虚拟网络环境，可以简单理解为一个独立的云端局域网。</p>
+</blockquote>
+<p>在控制台左上角菜单进入<strong>网络-虚拟云网络</strong>，之后点击“创建VCN”，名称暂时设置为<code>0d00-arm</code>，跟着向导一步一步：</p>
+<p>首先是IPv4 CIDR块，填写<code>10.0.0.0/16</code>，包含整个虚拟云网络的内网地址范围，后续我们会从中划分一个 <code>10.0.0.0/24</code> 的公共子网。</p>
+<p>之后是IPv6前缀和BYOIPv6前缀，直接略过，不用管。</p>
+<p>然后是DNS解析程序，需要开启“在此 VCN 中使用 DNS 主机名”，DNS 标签任意即可，如<code>0d00</code>。随后会自动生成类似下面的内部域名：<code>0d00.oraclevcn.com</code>。DNS 标签建议使用英文字母和数字，以字母开头，不要包含连字符。</p>
+<p>之后创建即可，效果如下。</p>
+<img src="https://webp.esing.dev/img/image-20261227213904514_261227_2139_ZryL.png" alt="开好的VCN" style="zoom:50%;" />
+<h3 id="互联网网关">互联网网关</h3>
+<blockquote>
+<p>互联网网关（Internet Gateway，简称 IGW）用于实现虚拟云网络与公网之间的通信，使拥有公网 IP 的云服务器能够访问互联网，同时也允许外部设备通过公网访问云服务器。</p>
+</blockquote>
+<p>仍然是<strong>网络-虚拟云网络</strong>，找到刚刚的<code>0d00-arm</code>，选择<strong>网关-Internet网关</strong>，创建一个新的。</p>
+<p>名称就写<code>0d00-igw</code>，在默认根区间内创建，路由表关联默认不关联，其余保持留空即可。后面会单独配置子网使用的路由规则。</p>
+<div class="note info flat"><p>每个 VCN 只需要一个互联网网关，后续在同一个 VCN 内创建多台云服务器时可以共用。</p>
+</div>
+<h3 id="路由表">路由表</h3>
+<blockquote>
+<p>路由表用于决定网络流量应该通过什么路径到达目的地。</p>
+</blockquote>
+<p>虽然我们已经创建了互联网网关，但还需要添加一条路由规则，让云服务器访问公网时能够通过该网关转发流量。这个和iptables是类似的，只不过是VCN层级的iptables。</p>
+<p>仍然是<strong>网络-虚拟云网络</strong>，找到刚刚的<code>0d00-arm</code>，选择<strong>路由-路由表</strong>，进入配置界面。</p>
+<p>创建 VCN 时，Oracle 会自动生成一张默认路由表，名称通常为<code>Default Route Table for 0d00-vnet</code>。我们直接修改这张现成的即可。</p>
+<p>进入默认路由表详情页面，找到“路由规则”，点击“添加路由规则”，按照以下内容填写：</p>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>推荐设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标类型</td>
+<td>互联网网关（Internet Gateway）</td>
+</tr>
+<tr>
+<td>目标类型（地址类型，如有）</td>
+<td>CIDR</td>
+</tr>
+<tr>
+<td>目标 CIDR 块</td>
+<td><code>0.0.0.0/0</code></td>
+</tr>
+<tr>
+<td>目标所在区间</td>
+<td>默认根区间</td>
+</tr>
+<tr>
+<td>目标互联网网关</td>
+<td><code>0d00-igw</code></td>
+</tr>
+<tr>
+<td>说明</td>
+<td><code>Internet access via 0d00-igw</code>，也可以留空</td>
+</tr>
+</tbody>
+</table>
+<p>保存更改即可。</p>
+<p>随后要检查一下路由规则。添加完毕后，路由表中应当存在以下规则：</p>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>目标类型</th>
+<th>目标名称</th>
+<th>路由类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0.0.0.0/0</code></td>
+<td>互联网网关</td>
+<td><code>0d00-igw</code></td>
+<td>静态</td>
+</tr>
+</tbody>
+</table>
+<div class="note info flat"><p>这里写<code>0.0.0.0/0</code>是将没有匹配到更具体路由的 IPv4 流量转发至互联网网关，从而实现公网通信，使得云服务器可以直接匹配然后通过<code>0d00-igw</code>访问互联网。</p>
+</div>
+<h3 id="公共子网">公共子网</h3>
+<blockquote>
+<p>子网用于进一步划分虚拟云网络的内部地址空间。创建云服务器时，需要将服务器的虚拟网卡（VNIC）分配到某个子网中。</p>
+</blockquote>
+<p>由于我们需要通过公网 IP 远程连接云服务器，因此这里创建<strong>公共子网</strong>。</p>
+<p>仍然是<strong>网络-虚拟云网络</strong>，找到刚刚的<code>0d00-arm</code>，选择<strong>子网</strong>，创建一个新的子网，配置如下：</p>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>推荐设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>名称</td>
+<td><code>0d00-subnet</code></td>
+</tr>
+<tr>
+<td>在区间中创建</td>
+<td>默认根区间</td>
+</tr>
+<tr>
+<td>子网类型</td>
+<td>区域性（Regional，推荐）</td>
+</tr>
+</tbody>
+</table>
+<div class="note info flat"><p>Oracle 提供两种子网类型，区域性和特定于可用域，前者针对同一区域内的多个可用域均可使用，后者仅指定的可用域可以使用。</p>
+<p>建议选择<strong>区域性（Regional）</strong>，方便后续在不同可用域中创建实例。</p>
+</div>
+<p>然后设置一个IPv4 CIDR块，填写<code>10.0.0.0/24</code>，IPv6前缀留空即可。</p>
+<p>再来看一看<a href="#%E7%BD%91%E7%BB%9C%E6%8E%A5%E5%8F%A3">上面</a>的配置，我们在创建 VCN 时使用了 <code>10.0.0.0/16</code>，现在再从这个地址范围中划分出一个 <code>/24</code> 子网。后续如果需要创建其他子网，还可以继续划分如<code>10.0.x.0/24</code>等，但是同一个VCN内各个子网的地址范围不能重叠。</p>
+<p>针对路由表，直接选择我们在上一节中已经添加了互联网网关路由规则的默认路由表即可。</p>
+<p>接着是子网访问，这里选择公共子网。</p>
+<div class="note danger flat"><p>务必选择公共子网，否则后续创建云服务器时将无法直接为实例分配公网 IPv4 地址！</p>
+</div>
+<p>最后就是DNS解析了：</p>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>推荐设置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在此子网中使用 DNS 主机名</td>
+<td>开启</td>
+</tr>
+<tr>
+<td>DNS 标签</td>
+<td><code>0d00subnet</code></td>
+</tr>
+<tr>
+<td>DNS 域名</td>
+<td>系统自动生成</td>
+</tr>
+</tbody>
+</table>
+<p>由于前面创建 VCN 时已经设置了 DNS 标签 <code>0d00</code>，因此这里会生成类似<code>0d00subnet.0d00.oraclevcn.com</code>的内部域名。后续创建实例并设置主机名后，便可以通过内部域名进行通信。</p>
+<p>DHCP和安全列表选择默认根区间即可。</p>
+<h2 id="开机！">开机！</h2>
+<h3 id="升级PAYG">升级PAYG</h3>
+<p>我当时选择的是热门大区JapanEast(Tokyo)，因此普通AlwaysFree的账户几乎开不出来机子，除非拿脚本刷。</p>
+<p><img src="https://webp.esing.dev/img/2026-10-13_122312_261227_1324_rdRl.png" alt="根本开不出"></p>
+<p>没办法，直接升级PAYG了。预存大约700CNY，然后验一下卡，Oracle会扣大约120USD/150SGP验卡，验卡正常之后几分钟就会解冻，随后升级到PAYG就可以正常开机了。</p>
+<img src="https://webp.esing.dev/img/image-20261227132919427_261227_1329_qD4R.png" alt="验卡后秒退" style="zoom: 20%;" />
+<h3 id="服务器选择">服务器选择</h3>
+<p>一般开Oracle机子都是为了他家的高性能ARM的，x86此处略过。</p>
+<p>首先选择“按需容量”，之后选择机子为<code>VM.Standard.A1.Flex</code>：</p>
+<img src="https://webp.esing.dev/img/2026-10-13_112416_261227_1341_OHC8.png" alt="按需容量即可，另外也会送一个容错域，不需要管" style="zoom: 80%;" />
+<p>选择自定义，修改CPU和内存。单机可以等比缩放到2C12G，然后PAYG可以开俩免费的，合计4C24G。每月合计12T流量（双向），等效一台机子3T，绝对够用了。</p>
+<img src="https://webp.esing.dev/img/2026-10-13_210931_261227_1334_xNuv.png" alt="单台ARM机配置" style="zoom:80%;" />
+<div class="note info flat"><p>Oracle 对Free Tier的 A1 每月免费用量为 1,500 OCPU 小时、9,000 GB 内存小时；针对PAYG没写，但是似乎额度翻倍。至少目前赠金没扣钱，新的一个月也没额外账单。</p>
+</div>
+<p>然后选系统。他家不知道为啥没有Debian，只有Ubuntu。捏着鼻子用了。可能是企业喜欢选择稳定一点的RedHat系吧。自己个人用肯定还是Debian方便一点了。</p>
+<img src="https://webp.esing.dev/img/2026-10-13_210800_261227_1338_p3An.png" alt="支持的系统很多，但是Deb系只有Ubuntu" style="zoom: 50%;" />
+<p>这里就选Ubuntu aarch64的镜像即可，24.04和26.04均可。</p>
+<p>之后就是开放端口、添加自己的公钥了。</p>
+<p>针对系统盘，需要额外注意一下。选择100GB大小（免费100GB），VPU拉满（120 VPU/GB），关闭跨区域复制和传输时加密即可。此外，不要添加额外的存储块。</p>
+<p>完毕！</p>
+]]></content>
+      <categories>
+        <category>技术分享</category>
+      </categories>
+      <tags>
+        <tag>VPS</tag>
+        <tag>代理</tag>
+        <tag>羊毛</tag>
+        <tag>银行卡</tag>
+        <tag>Mastercard</tag>
+        <tag>Ubuntu</tag>
+        <tag>Oracle</tag>
+      </tags>
+  </entry>
 </search>
